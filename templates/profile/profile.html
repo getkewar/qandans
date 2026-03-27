@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<!-- PROFILE CARD -->
+
+<div class="card shadow-sm p-4 mb-4">
+<div class="row align-items-center">
+
+<div class="col-md-2 text-center">
+{% if profile.profile_picture %}
+<img src="{{ profile.profile_picture.url }}" class="rounded-circle" width="100" height="100">
+{% else %}
+<img src="https://via.placeholder.com/100" class="rounded-circle">
+{% endif %}
+</div>
+
+<div class="col-md-7">
+<h3>{{ profile.user.username }}</h3>
+
+<p class="text-muted">
+{{ profile.bio|default:"No bio added yet." }}
+</p>
+
+<p><strong>Reputation:</strong> {{ profile.reputation }}</p>
+</div>
+
+<div class="col-md-3 text-end">
+<a href="/accounts/edit-profile/" class="btn btn-primary">
+Edit Profile
+</a>
+</div>
+
+</div>
+</div>
+
+<!-- BUTTONS -->
+
+<div class="text-center mb-4">
+
+<button class="btn btn-primary me-2" onclick="showSection('questions')">
+Your Questions
+</button>
+
+<button class="btn btn-outline-primary" onclick="showSection('answers')">
+Your Answers
+</button>
+
+</div>
+
+<!-- QUESTIONS SECTION -->
+
+<div id="questions-section">
+
+<div class="mb-3">
+<select class="form-select w-auto" onchange="filterQuestions(this.value)">
+<option value="new">New Questions</option>
+<option value="old">Old Questions</option>
+</select>
+</div>
+
+<div id="question-list">
+
+{% for q in questions %}
+
+<div class="card p-3 mb-2 question-item" data-date="{{ q.created_at }}">
+<a href="/question/{{ q.id }}/" class="fw-bold text-decoration-none">
+{{ q.title }}
+</a>
+</div>
+{% empty %}
+<p>No questions asked yet.</p>
+{% endfor %}
+
+</div>
+
+</div>
+
+<!-- ANSWERS SECTION -->
+
+<div id="answers-section" style="display:none;">
+
+<div class="mb-3">
+<select class="form-select w-auto" onchange="filterAnswers(this.value)">
+<option value="up">Most Upvoted</option>
+<option value="down">Most Downvoted</option>
+<option value="accepted">Most Accepted</option>
+<option value="least">Least Accepted</option>
+</select>
+</div>
+
+<div id="answer-list">
+
+{% for a in answers %}
+
+<div class="card p-3 mb-2 answer-item"
+data-votes="{{ a.votes }}"
+data-accepted="{% if a.question.accepted_answer == a %}1{% else %}0{% endif %}">
+
+<p>{{ a.content|truncatechars:120 }}</p>
+
+<a href="/question/{{ a.question.id }}/">
+View Question
+</a>
+
+</div>
+{% empty %}
+<p>No answers yet.</p>
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+// SWITCH BETWEEN QUESTIONS AND ANSWERS
+function showSection(section){
+
+document.getElementById("questions-section").style.display="none";
+document.getElementById("answers-section").style.display="none";
+
+if(section === "questions"){
+document.getElementById("questions-section").style.display="block";
+}
+
+if(section === "answers"){
+document.getElementById("answers-section").style.display="block";
+}
+
+}
+
+
+// QUESTION FILTER
+function filterQuestions(type){
+
+const container = document.getElementById("question-list");
+const items = Array.from(container.querySelectorAll(".question-item"));
+
+items.sort(function(a,b){
+
+const dateA = new Date(a.getAttribute("data-date")).getTime();
+const dateB = new Date(b.getAttribute("data-date")).getTime();
+
+if(type === "new"){
+return dateB - dateA;
+}
+
+if(type === "old"){
+return dateA - dateB;
+}
+
+});
+
+items.forEach(item=>{
+container.appendChild(item);
+});
+
+}
+
+
+// ANSWER FILTER
+function filterAnswers(type){
+
+const container = document.getElementById("answer-list");
+const items = Array.from(container.querySelectorAll(".answer-item"));
+
+items.sort(function(a,b){
+
+const votesA = Number(a.getAttribute("data-votes"));
+const votesB = Number(b.getAttribute("data-votes"));
+
+const acceptedA = Number(a.getAttribute("data-accepted"));
+const acceptedB = Number(b.getAttribute("data-accepted"));
+
+if(type === "up"){
+return votesB - votesA;
+}
+
+if(type === "down"){
+return votesA - votesB;
+}
+
+if(type === "accepted"){
+return acceptedB - acceptedA;
+}
+
+if(type === "least"){
+return acceptedA - acceptedB;
+}
+
+});
+
+items.forEach(item=>{
+container.appendChild(item);
+});
+
+}
+
+
+// DEFAULT SORT WHEN PAGE LOADS
+window.onload = function(){
+filterQuestions("new");
+filterAnswers("up");
+}
+
+</script>
+{% endblock %}

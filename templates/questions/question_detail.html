@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5" style="max-width:900px;">
+
+<!-- QUESTION CARD -->
+<div class="card shadow-sm mb-4">
+<div class="card-body">
+
+<h2 class="mb-3">{{ question.title }}</h2>
+
+<p class="text-muted">{{ question.description }}</p>
+
+{% if question.code_snippet %}
+<pre class="bg-dark text-light p-3 rounded">
+<code>{{ question.code_snippet }}</code>
+</pre>
+{% endif %}
+
+<!-- TAGS -->
+<div class="mt-3">
+{% for tag in question.tags.all %}
+<span class="badge bg-primary me-1">{{ tag.name }}</span>
+{% endfor %}
+</div>
+
+<div class="mt-3 text-muted">
+Asked by <strong>{{ question.author.username }}</strong> |
+Votes: {{ question.votes }}
+</div>
+
+</div>
+</div>
+
+
+<!-- ANSWERS -->
+<h3 class="mb-3">Answers</h3>
+
+{% for answer in answers %}
+
+<div class="card mb-3 shadow-sm">
+<div class="card-body">
+
+<!-- ANSWER TEXT -->
+<p>{{ answer.content }}</p>
+
+<!-- ANSWER CODE -->
+{% if answer.code_snippet %}
+<pre class="bg-dark text-light p-3 rounded">
+<code>{{ answer.code_snippet }}</code>
+</pre>
+{% endif %}
+
+
+<!-- VOTING + ACCEPT -->
+<div class="d-flex align-items-center gap-2 mb-2">
+
+{% if user.is_authenticated %}
+
+    {% if request.user != answer.author %}
+    
+        <!-- UPVOTE -->
+        <a href="{% url 'upvote_answer' answer.id %}" class="btn btn-sm btn-outline-success">
+            ⬆ Upvote
+        </a>
+
+        <!-- DOWNVOTE -->
+        <a href="{% url 'downvote_answer' answer.id %}" class="btn btn-sm btn-outline-danger">
+            ⬇ Downvote
+        </a>
+
+    {% else %}
+        <span class="text-muted small">You cannot vote your own answer</span>
+    {% endif %}
+
+{% endif %}
+
+<!-- VOTE COUNT -->
+<span class="badge bg-secondary">
+Votes: {{ answer.votes }}
+</span>
+
+
+<!-- ✅ ACCEPT BUTTON (UPDATED LOGIC) -->
+{% if user.is_authenticated and request.user != answer.author and question.accepted_answer != answer %}
+<a href="{% url 'accept_answer' answer.id %}" class="btn btn-sm btn-success">
+✔ Accept Answer
+</a>
+{% endif %}
+
+
+<!-- ACCEPTED LABEL -->
+{% if question.accepted_answer == answer %}
+<span class="badge bg-success">
+✔ Accepted
+</span>
+{% endif %}
+
+</div>
+
+
+<!-- AUTHOR -->
+<div class="text-muted mb-2">
+Answered by <strong>{{ answer.author.username }}</strong>
+</div>
+
+
+<!-- COMMENTS -->
+<div class="mt-3">
+
+{% for comment in answer.comments.all %}
+<div class="border rounded p-2 mb-1 bg-light small">
+{{ comment.content }} — <strong>{{ comment.author.username }}</strong>
+</div>
+{% empty %}
+<p class="text-muted small">No comments yet.</p>
+{% endfor %}
+
+</div>
+
+
+<!-- COMMENT FORM -->
+{% if user.is_authenticated %}
+
+<form method="POST" action="{% url 'add_comment' answer.id %}" class="mt-2">
+
+{% csrf_token %}
+
+<div class="input-group">
+
+<input type="text"
+name="content"
+class="form-control form-control-sm"
+placeholder="Write a comment..."
+required>
+
+<button class="btn btn-outline-secondary btn-sm">
+Comment
+</button>
+
+</div>
+
+</form>
+
+{% endif %}
+
+</div>
+</div>
+
+{% empty %}
+
+<p class="text-muted">No answers yet. Be the first to answer!</p>
+
+{% endfor %}
+
+
+<!-- ANSWER FORM -->
+<div class="card mt-4 shadow-sm">
+<div class="card-body">
+
+<h4 class="mb-3">Your Answer</h4>
+
+{% if user.is_authenticated %}
+
+<form method="POST" action="{% url 'post_answer' question.id %}">
+
+{% csrf_token %}
+
+<textarea name="content"
+class="form-control mb-3"
+rows="5"
+placeholder="Write your answer here..."
+required></textarea>
+
+<label class="form-label">Code Snippet (optional)</label>
+
+<textarea name="code_snippet"
+class="form-control mb-3"
+rows="6"
+placeholder="Paste your code here..."></textarea>
+
+<button type="submit" class="btn btn-primary">
+Post Answer
+</button>
+
+</form>
+
+{% else %}
+
+<p>
+<a href="/accounts/login/">Login</a> to post an answer.
+</p>
+
+{% endif %}
+
+</div>
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4" style="max-width:800px;">
+
+    <div class="card shadow-lg p-4">
+
+        <h2 class="mb-4 text-center">Ask a Question</h2>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <!-- Title -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Title</label>
+                <input type="text" name="title" class="form-control" placeholder="Enter a clear question title">
+            </div>
+
+            <!-- Description -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Description</label>
+                <textarea name="description" class="form-control" rows="5" placeholder="Explain your problem in detail"></textarea>
+            </div>
+
+            <!-- Code Snippet -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Code Snippet</label>
+                <textarea name="code_snippet" class="form-control font-monospace" rows="6" placeholder="Paste your code here"></textarea>
+            </div>
+
+            <!-- Tags -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Tags</label>
+                <input type="text" name="tags" class="form-control" placeholder="example: python, django, api">
+                <small class="text-muted">Separate tags using commas</small>
+            </div>
+
+            <!-- Button -->
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-success px-4">
+                    Post Question
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

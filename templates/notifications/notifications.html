@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Notifications</h2>
+
+{% for notification in notifications %}
+
+<div class="card mb-3">
+    <div class="card-body">
+
+        <!-- notification message -->
+        <p>{{ notification.message }}</p>
+
+        <!-- link to related content -->
+        {% if notification.link %}
+        <a href="{{ notification.link }}" class="btn btn-sm btn-primary">
+            View
+        </a>
+        {% endif %}
+
+        <!-- time -->
+        <small class="text-muted">
+            {{ notification.created_at }}
+        </small>
+
+    </div>
+</div>
+
+{% empty %}
+
+<p>No notifications yet.</p>
+
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Tags</h2>
+
+<div class="row">
+
+    {% for tag in tags %}
+
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="border rounded p-3 text-center bg-light">
+
+            <a href="/tags/{{ tag.name }}/" class="text-decoration-none fw-bold">
+                {{ tag.name }}
+            </a>
+
+        </div>
+    </div>
+
+    {% empty %}
+
+    <p>No tags available.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Latest Questions</h2>
+
+<!-- ask question button -->
+<a href="/ask/" class="btn btn-primary mb-3">Ask Question</a>
+
+<!-- question list -->
+{% for question in questions %}
+
+<div class="card mb-3">
+    <div class="card-body">
+
+        <!-- question title -->
+        <h5>
+            <a href="/question/{{ question.id }}/">
+                {{ question.title }}
+            </a>
+        </h5>
+
+        <!-- short description -->
+        <p>{{ question.description|truncatewords:20 }}</p>
+
+        <!-- tags -->
+        <div class="mb-2">
+            {% for tag in question.tags.all %}
+                <span class="badge bg-secondary">{{ tag.name }}</span>
+            {% endfor %}
+        </div>
+
+        <!-- meta info -->
+            Asked by {{ question.author.username }} |
+            
+            {{ question.created_at }}
+        </small>
+
+    </div>
+</div>
+
+{% empty %}
+
+<p>No questions posted yet.</p>
+
+{% endfor %}
+
+{% endblock %}

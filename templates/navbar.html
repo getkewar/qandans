@@ -1,0 +1,83 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+  <div class="container">
+
+    <!-- website logo/name -->
+    <a class="navbar-brand" href="/">QandAns</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <ul class="navbar-nav me-auto">
+
+        <!-- home -->
+        <li class="nav-item">
+          <a class="nav-link" href="/">Home</a>
+        </li>
+
+        <!-- tags -->
+        <li class="nav-item">
+          <a class="nav-link" href="/tags/">Tags</a>
+        </li>
+
+        <!-- ask question -->
+        <li class="nav-item">
+          <a class="nav-link" href="/ask/">Ask Question</a>
+        </li>
+
+      </ul>
+
+
+      <ul class="navbar-nav">
+
+        {% if user.is_authenticated %}
+
+        <!-- notifications -->
+       <li class="nav-item">
+    <a class="nav-link position-relative" href="/notifications/">
+
+         Notifications
+
+        {% if notification_count > 0 %}
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+            {{ notification_count }}
+        </span>
+        {% endif %}
+
+    </a>
+</li>
+
+        <!-- profile -->
+        <li class="nav-item">
+          <a class="nav-link" href="/accounts/profile/">Profile</a>
+        </li>
+
+        <!-- logout -->
+        <li class="nav-item">
+          <a class="nav-link" href="/accounts/logout/">Logout</a>
+        </li>
+
+        {% else %}
+
+        <!-- login -->
+        <li class="nav-item">
+          <a class="nav-link" href="/accounts/login/">Login</a>
+        </li>
+
+        <!-- register -->
+        <li class="nav-item">
+          <a class="nav-link" href="/accounts/register/">Register</a>
+        </li>
+
+        {% endif %}
+
+      </ul>
+
+    </div>
+
+  </div>
+
+</nav>

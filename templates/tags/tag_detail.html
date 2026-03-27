@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Tag: {{ tag.name }}</h2>
+
+{% for question in questions %}
+
+<div class="card mb-3">
+    <div class="card-body">
+
+        <!-- question title -->
+        <h5>
+            <a href="/question/{{ question.id }}/">
+                {{ question.title }}
+            </a>
+        </h5>
+
+        <!-- short description -->
+        <p>{{ question.description|truncatewords:20 }}</p>
+
+        <!-- meta info -->
+        <small class="text-muted">
+            Asked by {{ question.author.username }} |
+            Votes: {{ question.votes }}
+        </small>
+
+    </div>
+</div>
+
+{% empty %}
+
+<p>No questions found for this tag.</p>
+
+{% endfor %}
+
+{% endblock %}

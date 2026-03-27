@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5" style="max-width:600px;">
+
+    <div class="card shadow-lg p-4">
+
+        <h2 class="text-center mb-4">Edit Profile</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <!-- Bio -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Bio</label>
+                <textarea name="bio" class="form-control" rows="4"
+                placeholder="Tell something about yourself...">{{ form.bio.value|default_if_none:'' }}</textarea>
+            </div>
+
+            <!-- Current Profile Picture -->
+            {% if form.instance.profile_picture %}
+            <div class="mb-3 text-center">
+                <label class="form-label fw-bold d-block">Current Profile Picture</label>
+
+                <img src="{{ form.instance.profile_picture.url }}"
+                     class="rounded-circle shadow"
+                     width="120"
+                     height="120"
+                     style="object-fit:cover;">
+            </div>
+            {% endif %}
+
+            <!-- Upload New Picture -->
+            <div class="mb-4">
+                <label class="form-label fw-bold">Change Profile Picture</label>
+                <input type="file" name="profile_picture" class="form-control">
+            </div>
+
+            <!-- Save Button -->
+            <div class="text-center">
+                <button type="submit" class="btn btn-success px-4">
+                    Save Changes
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

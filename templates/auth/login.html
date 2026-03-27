@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height:80vh;">
+
+    <div class="card shadow-lg p-4" style="width:400px; border-radius:12px;">
+
+        <h2 class="text-center mb-4">Login</h2>
+
+        <!-- ERROR MESSAGE -->
+        {% if error %}
+        <div class="alert alert-danger text-center">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" autocomplete="off">
+
+            {% csrf_token %}
+
+            <!-- Username -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Username</label>
+                <input 
+                    type="text" 
+                    name="username" 
+                    class="form-control" 
+                    placeholder="Enter your username"
+                    required
+                >
+            </div>
+
+            <!-- Password -->
+            <div class="mb-4">
+                <label class="form-label fw-bold">Password</label>
+                <input 
+                    type="password" 
+                    name="password" 
+                    class="form-control" 
+                    placeholder="Enter your password"
+                    required
+                >
+            </div>
+
+            <!-- Login Button -->
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary">
+                    Login
+                </button>
+            </div>
+
+        </form>
+
+        <!-- Register Link -->
+        <div class="text-center mt-3">
+            <small>
+                Don't have an account? 
+                <a href="/accounts/register/">Register</a>
+            </small>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
